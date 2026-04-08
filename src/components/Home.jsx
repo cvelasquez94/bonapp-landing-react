@@ -1,4 +1,5 @@
 import Hero from './Hero';
+import Mission from './Mission';
 import Clients from './Clients';
 import Cycle from './Cycle';
 import Results from './Results';
@@ -16,6 +17,7 @@ function Home() {
     <>
       <Nav />
       <Hero />
+      <Mission />
       <Clients />
       <Cycle />
       <Results />

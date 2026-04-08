@@ -64,7 +64,7 @@ export default function Nav() {
         </Link>
 
         <nav className={`nav__links${menuOpen ? ' open' : ''}`}>
-          <a href={getHashLink("#como-funciona")} onClick={closeMenu}>{currentLinks.mission}</a>
+          <a href={getHashLink("#mision")} onClick={closeMenu}>{currentLinks.mission}</a>
           <a href={getHashLink("#equipo")} onClick={closeMenu}>{currentLinks.about}</a>
           <a href={getHashLink("#descarga")} onClick={closeMenu}>{currentLinks.download}</a>
           <a href={getHashLink("#contacto")} onClick={closeMenu}>{currentLinks.contact}</a>
