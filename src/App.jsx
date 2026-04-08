@@ -1,6 +1,7 @@
 import './App.css';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
+import Mission from './components/Mission';
 import Clients from './components/Clients';
 import Cycle from './components/Cycle';
 import Results from './components/Results';
@@ -17,6 +18,7 @@ function App() {
     <>
       <Nav />
       <Hero />
+      <Mission />
       <Clients />
       <Cycle />
       <Results />

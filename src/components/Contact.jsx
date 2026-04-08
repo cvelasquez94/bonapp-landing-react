@@ -2,6 +2,18 @@ import { useState } from 'react';
 
 const CONTACT_EMAIL = 'contact@bonapp.tech';
 
+/*
+  ─── EMAIL SETUP ────────────────────────────────────────────────────────────
+  Para enviar directamente al correo sin backend usamos Web3Forms (gratis).
+
+  Pasos (1 min):
+  1. Ir a https://web3forms.com
+  2. Ingresar el correo: contact@bonapp.tech → clic en "Create your Access Key"
+  3. Revisar la bandeja de contact@bonapp.tech y copiar el Access Key
+  4. Pegar el Access Key en la constante WEB3FORMS_KEY de abajo
+  ──────────────────────────────────────────────────────────────────────────── */
+const WEB3FORMS_KEY = 'TU_ACCESS_KEY_AQUI'; // ← reemplazar
+
 export default function Contact() {
   const [form, setForm]     = useState({ name: '', email: '', business: '', phone: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
@@ -13,39 +25,31 @@ export default function Contact() {
     e.preventDefault();
     setStatus('sending');
 
-    /* ── Option A: Formspree (recommended for production)
-       1. Go to https://formspree.io → create free account → new form
-       2. Replace YOUR_FORM_ID below with the id they give you
-       3. Uncomment this block and remove Option B
-
     try {
-      const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name:     form.name,
-          email:    form.email,
-          business: form.business,
-          phone:    form.phone,
-          _replyto: form.email,
-          _subject: `Demo BonApp — ${form.name} (${form.business || 'sin negocio'})`,
+          access_key: WEB3FORMS_KEY,
+          subject:    `Demo BonApp — ${form.name}${form.business ? ` (${form.business})` : ''}`,
+          from_name:  'Sitio BonApp',
+          name:       form.name,
+          email:      form.email,
+          message:    `Nombre: ${form.name}\nCorreo: ${form.email}\nNegocio: ${form.business || '—'}\nTeléfono: ${form.phone || '—'}`,
+          botcheck:   '',          // honeypot anti-spam
         }),
       });
-      if (res.ok) { setStatus('sent'); setForm({ name:'', email:'', business:'', phone:'' }); }
-      else        { setStatus('error'); }
-    } catch { setStatus('error'); }
-    */
 
-    /* ── Option B: mailto fallback (works without backend) ── */
-    const subject = encodeURIComponent(
-      `Demo BonApp — ${form.name}${form.business ? ` (${form.business})` : ''}`
-    );
-    const body = encodeURIComponent(
-      `Nombre: ${form.name}\nCorreo: ${form.email}\nNegocio: ${form.business || '—'}\nTeléfono: ${form.phone || '—'}\n\nSolicita una demo de BonApp.`
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setStatus('sent');
-    /* ── end Option B ── */
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setStatus('sent');
+        setForm({ name: '', email: '', business: '', phone: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -104,6 +108,9 @@ export default function Contact() {
               onChange={handleChange}
               disabled={status === 'sending'}
             />
+            {/* honeypot anti-spam — must stay hidden */}
+            <input type="checkbox" name="botcheck" style={{ display: 'none' }} />
+
             <button
               type="submit"
               className="btn btn--primary"

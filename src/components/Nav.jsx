@@ -15,7 +15,7 @@ export default function Nav() {
         </a>
 
         <nav className={`nav__links${menuOpen ? ' open' : ''}`}>
-          <a href="#como-funciona" onClick={closeMenu}>Misión</a>
+          <a href="#mision" onClick={closeMenu}>Misión</a>
           <a href="#equipo" onClick={closeMenu}>Quienes Somos</a>
           <a href="#descarga" onClick={closeMenu}>Descarga la App</a>
           <a href="#contacto" onClick={closeMenu}>Contacto</a>
