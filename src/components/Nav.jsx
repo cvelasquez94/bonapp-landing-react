@@ -64,17 +64,17 @@ export default function Nav() {
         </Link>
 
         <nav className={`nav__links${menuOpen ? ' open' : ''}`}>
-          <a href={getHashLink("#mision")} onClick={closeMenu}>{currentLinks.mission}</a>
-          <a href={getHashLink("#equipo")} onClick={closeMenu}>{currentLinks.about}</a>
-          <a href={getHashLink("#descarga")} onClick={closeMenu}>{currentLinks.download}</a>
-          <a href={getHashLink("#contacto")} onClick={closeMenu}>{currentLinks.contact}</a>
+          <Link to={getHashLink("#mision")} onClick={closeMenu}>{currentLinks.mission}</Link>
+          <Link to={getHashLink("#equipo")} onClick={closeMenu}>{currentLinks.about}</Link>
+          <Link to={getHashLink("#descarga")} onClick={closeMenu}>{currentLinks.download}</Link>
+          <Link to={getHashLink("#contacto")} onClick={closeMenu}>{currentLinks.contact}</Link>
           <a
             href="https://center.bonapp.tech/"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--pill"
           >{currentLinks.center}</a>
-          <a href={getHashLink("#contacto")} className="btn btn--pill" onClick={closeMenu}>{currentLinks.demo}</a>
+          <Link to={getHashLink("#contacto")} className="btn btn--pill" onClick={closeMenu}>{currentLinks.demo}</Link>
           
           <div className="language-picker-wrap">
             <select 
