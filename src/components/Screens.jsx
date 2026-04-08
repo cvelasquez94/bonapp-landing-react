@@ -1,22 +1,58 @@
-const screenCards = [
-  { src: '/images/app-screens.png',  alt: 'BonApp en tablet y teléfono' },
-  { src: '/images/app-tools.png',    alt: 'Herramientas de trabajo en BonApp' },
-  { src: '/images/app-welcome.png',  alt: 'Pantalla de bienvenida BonApp' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Screens() {
+  const { t } = useLanguage();
+
+  const translations = {
+    es: {
+      badge: "La plataforma",
+      title: <>Experimenta una forma más <em>ágil</em> y eficiente de trabajar</>,
+      desc: "Con tableros dinámicos, notificaciones inteligentes y asignación de prioridades. Tu equipo podrá concentrarse en lo que realmente importa.",
+      alt1: 'BonApp en tablet y teléfono',
+      alt2: 'Herramientas de trabajo en BonApp',
+      alt3: 'Pantalla de bienvenida BonApp'
+    },
+    en: {
+      badge: "The platform",
+      title: <>Experience a more <em>agile</em> and efficient way of working</>,
+      desc: "With dynamic dashboards, smart notifications and priority assignment. Your team can focus on what really matters.",
+      alt1: 'BonApp on tablet and phone',
+      alt2: 'Work tools in BonApp',
+      alt3: 'BonApp welcome screen'
+    },
+    fr: {
+      badge: "La plateforme",
+      title: <>Découvrez une manière de travailler plus <em>agile</em> et plus efficace</>,
+      desc: "Avec des tableaux de bord dynamiques, des notifications intelligentes et l'attribution des priorités. Votre équipe pourra se concentrer sur ce qui compte vraiment.",
+      alt1: 'BonApp sur tablette et téléphone',
+      alt2: 'Outils de travail dans BonApp',
+      alt3: 'Écran de bienvenue BonApp'
+    },
+    pt: {
+      badge: "A plataforma",
+      title: <>Experimente uma forma mais <em>ágil</em> e eficiente de trabalhar</>,
+      desc: "Com painéis dinâmicos, notificações inteligentes e atribuição de prioridades. Sua equipe poderá se concentrar no que realmente importa.",
+      alt1: 'BonApp em tablet e telefone',
+      alt2: 'Ferramentas de trabalho no BonApp',
+      alt3: 'Tela de boas-vindas do BonApp'
+    }
+  };
+
+  const current = t(translations);
+
+  const screenCards = [
+    { src: '/images/app-screens.png',  alt: current.alt1 },
+    { src: '/images/app-tools.png',    alt: current.alt2 },
+    { src: '/images/app-welcome.png',  alt: current.alt3 },
+  ];
+
   return (
     <section className="screens">
       <div className="container">
         <div className="section-header">
-          <span className="badge badge--teal">La plataforma</span>
-          <h2>
-            Experimenta una forma más <em>ágil</em> y eficiente de trabajar
-          </h2>
-          <p>
-            Con tableros dinámicos, notificaciones inteligentes y asignación de
-            prioridades. Tu equipo podrá concentrarse en lo que realmente importa.
-          </p>
+          <span className="badge badge--teal">{current.badge}</span>
+          <h2>{current.title}</h2>
+          <p>{current.desc}</p>
         </div>
         <div className="screens__grid">
           {screenCards.map((card) => (
@@ -29,3 +65,4 @@ export default function Screens() {
     </section>
   );
 }
+
