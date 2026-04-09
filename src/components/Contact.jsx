@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const CONTACT_EMAIL = 'contact@bonapp.tech';
 
@@ -15,8 +16,86 @@ const CONTACT_EMAIL = 'contact@bonapp.tech';
 const WEB3FORMS_KEY = 'TU_ACCESS_KEY_AQUI'; // ← reemplazar
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [form, setForm]     = useState({ name: '', email: '', business: '', phone: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+
+  const translations = {
+    es: {
+      title: <>¿Listo para transformar la<br />operación de tu negocio?</>,
+      desc: "Agenda una demo y descubre cómo BonApp puede ayudarte a mejorar la capacitación, el cumplimiento y la calidad de tu equipo.",
+      placeholderName: "Tu nombre *",
+      placeholderEmail: "Tu correo *",
+      placeholderBusiness: "Nombre del negocio",
+      placeholderPhone: "Teléfono (opcional)",
+      submit: "Solicitar demo",
+      sending: "Enviando...",
+      success: "¡Mensaje enviado! Nos pondremos en contacto pronto.",
+      another: "Enviar otro mensaje",
+      direct: "O escríbenos directo a",
+      error: "Hubo un error. Escríbenos directamente a",
+      labelName: "Nombre",
+      labelEmail: "Correo",
+      labelBusiness: "Negocio",
+      labelPhone: "Teléfono"
+    },
+    en: {
+      title: <>Ready to transform your<br />business operations?</>,
+      desc: "Schedule a demo and discover how BonApp can help you improve training, compliance, and your team's quality.",
+      placeholderName: "Your name *",
+      placeholderEmail: "Your email *",
+      placeholderBusiness: "Business name",
+      placeholderPhone: "Phone (optional)",
+      submit: "Request demo",
+      sending: "Sending...",
+      success: "Message sent! We'll be in touch soon.",
+      another: "Send another message",
+      direct: "Or write to us directly at",
+      error: "There was an error. Write to us directly at",
+      labelName: "Name",
+      labelEmail: "Email",
+      labelBusiness: "Business",
+      labelPhone: "Phone"
+    },
+    fr: {
+      title: <>Prêt à transformer<br />les opérations de votre entreprise ?</>,
+      desc: "Planifiez une démo et découvrez comment BonApp peut vous aider à améliorer la formation, la conformité et la qualité de votre équipe.",
+      placeholderName: "Votre nom *",
+      placeholderEmail: "Votre e-mail *",
+      placeholderBusiness: "Nom de l'entreprise",
+      placeholderPhone: "Téléphone (facultatif)",
+      submit: "Demander une démo",
+      sending: "Envoi en cours...",
+      success: "Message envoyé ! Nous vous contacterons bientôt.",
+      another: "Envoyer un autre message",
+      direct: "Ou écrivez-nous directement à",
+      error: "Il y a eu une erreur. Écrivez-nous directement à",
+      labelName: "Nom",
+      labelEmail: "E-mail",
+      labelBusiness: "Entreprise",
+      labelPhone: "Téléphone"
+    },
+    pt: {
+      title: <>Pronto para transformar as<br />operações do seu negócio?</>,
+      desc: "Agende uma demo e descubra como o BonApp pode ajudá-lo a melhorar o treinamento, o cumprimento e a qualidade da sua equipe.",
+      placeholderName: "Seu nome *",
+      placeholderEmail: "Seu e-mail *",
+      placeholderBusiness: "Nome do negócio",
+      placeholderPhone: "Telefone (opcional)",
+      submit: "Solicitar demo",
+      sending: "Enviando...",
+      success: "Mensagem enviada! Entraremos em contato em breve.",
+      another: "Enviar outra mensagem",
+      direct: "Ou escreva diretamente para",
+      error: "Houve um erro. Escreva diretamente para",
+      labelName: "Nome",
+      labelEmail: "E-mail",
+      labelBusiness: "Negócio",
+      labelPhone: "Telefone"
+    }
+  };
+
+  const current = t(translations);
 
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -35,7 +114,7 @@ export default function Contact() {
           from_name:  'Sitio BonApp',
           name:       form.name,
           email:      form.email,
-          message:    `Nombre: ${form.name}\nCorreo: ${form.email}\nNegocio: ${form.business || '—'}\nTeléfono: ${form.phone || '—'}`,
+          message:    `${current.labelName}: ${form.name}\n${current.labelEmail}: ${form.email}\n${current.labelBusiness}: ${form.business || '—'}\n${current.labelPhone}: ${form.phone || '—'}`,
           botcheck:   '',          // honeypot anti-spam
         }),
       });
@@ -55,21 +134,18 @@ export default function Contact() {
   return (
     <section className="cta" id="contacto">
       <div className="container cta__inner">
-        <h2>¿Listo para transformar la<br />operación de tu negocio?</h2>
-        <p>
-          Agenda una demo y descubre cómo BonApp puede ayudarte a mejorar la
-          capacitación, el cumplimiento y la calidad de tu equipo.
-        </p>
+        <h2>{current.title}</h2>
+        <p>{current.desc}</p>
 
         {status === 'sent' ? (
           <div className="cta__success">
             <span className="cta__success-icon">✓</span>
-            <p>¡Mensaje enviado! Nos pondremos en contacto pronto.</p>
+            <p>{current.success}</p>
             <button
               className="btn btn--primary"
               onClick={() => setStatus('idle')}
             >
-              Enviar otro mensaje
+              {current.another}
             </button>
           </div>
         ) : (
@@ -77,7 +153,7 @@ export default function Contact() {
             <input
               type="text"
               name="name"
-              placeholder="Tu nombre *"
+              placeholder={current.placeholderName}
               required
               value={form.name}
               onChange={handleChange}
@@ -86,7 +162,7 @@ export default function Contact() {
             <input
               type="email"
               name="email"
-              placeholder="Tu correo *"
+              placeholder={current.placeholderEmail}
               required
               value={form.email}
               onChange={handleChange}
@@ -95,7 +171,7 @@ export default function Contact() {
             <input
               type="text"
               name="business"
-              placeholder="Nombre del negocio"
+              placeholder={current.placeholderBusiness}
               value={form.business}
               onChange={handleChange}
               disabled={status === 'sending'}
@@ -103,7 +179,7 @@ export default function Contact() {
             <input
               type="tel"
               name="phone"
-              placeholder="Teléfono (opcional)"
+              placeholder={current.placeholderPhone}
               value={form.phone}
               onChange={handleChange}
               disabled={status === 'sending'}
@@ -116,12 +192,12 @@ export default function Contact() {
               className="btn btn--primary"
               disabled={status === 'sending'}
             >
-              {status === 'sending' ? 'Enviando...' : 'Solicitar demo'}
+              {status === 'sending' ? current.sending : current.submit}
             </button>
 
             {status === 'error' && (
               <p className="cta__error">
-                Hubo un error. Escríbenos directamente a{' '}
+                {current.error}{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               </p>
             )}
@@ -129,7 +205,7 @@ export default function Contact() {
         )}
 
         <p className="cta__direct">
-          O escríbenos directo a{' '}
+          {current.direct}{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
       </div>

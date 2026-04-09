@@ -1,4 +1,7 @@
+import { useLanguage } from '../context/LanguageContext';
+
 const primaryClients = [
+  // ... (keeping the list the same)
   { src: '/images/client-1.png',  alt: 'Castillo Forestal' },
   { src: '/images/client-2.png',  alt: 'Fabbrica' },
   { src: '/images/client-3.png',  alt: 'Uncle Fletch' },
@@ -26,7 +29,6 @@ const primaryClients = [
   { src: '/images/client-27.png', alt: 'Cliente 27' },
 ];
 
-// Duplicated subset for the infinite loop effect
 const duplicateClients = [
   { src: '/images/client-1.png' },
   { src: '/images/client-2.png' },
@@ -43,10 +45,19 @@ const duplicateClients = [
 ];
 
 export default function Clients() {
+  const { t } = useLanguage();
+
+  const translations = {
+    es: { label: "Han confiado en nosotros:" },
+    en: { label: "Trusted by:" },
+    fr: { label: "Ils nous ont fait confiance :" },
+    pt: { label: "Eles confiaram em nós:" }
+  };
+
   return (
     <section className="clients">
       <div className="container">
-        <p className="clients__label">Han confiado en nosotros:</p>
+        <p className="clients__label">{t(translations).label}</p>
       </div>
       <div className="clients__track-wrap">
         <div className="clients__track">
@@ -61,3 +72,4 @@ export default function Clients() {
     </section>
   );
 }
+
